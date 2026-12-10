@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pablo Amodio — Desarrollador Blockchain, Arquitecto de Smart Contracts y profesional de UX Web3 y RWA.">
+  <title>Pablo Amodio | Desarrollador Blockchain y Smart Contracts</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --panel: #161926;
+      --bar: #121824;
+      --mint: #38e8b0;
+      --cyan: #38bdf8;
+      --purple: #818cf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .actions {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+    .action {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      background: var(--mint);
+      color: #09131a;
+      padding: 10px 16px;
+      font: 800 12px Inter, "Segoe UI", Arial, sans-serif;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+      cursor: pointer;
+    }
+    .action.secondary { background: var(--bar); color: #fff; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 28px 60px; }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+    .avatar {
+      width: 148px;
+      height: 148px;
+      flex: 0 0 148px;
+      border-radius: 50%;
+      padding: 3px;
+      position: relative;
+      background: linear-gradient(135deg, var(--mint), var(--cyan), var(--purple));
+      box-shadow: 0 10px 30px rgba(56,232,176,.15);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #141724;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 28%;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,var(--mint),#22c55e);
+      color: #09131a;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .hero-info { flex: 1; min-width: 280px; }
+    h1 {
+      margin-bottom: 6px;
+      background: linear-gradient(90deg,#fff 30%,var(--mint));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: Georgia,"Times New Roman",serif;
+      font-size: 42px;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin-bottom: 14px;
+      color: var(--mint);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .hero-bio {
+      max-width: 650px;
+      margin-bottom: 18px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    strong { color: var(--mint); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 6px 14px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .pill:hover { border-color: var(--mint); color: var(--mint); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bar);
+      text-align: center;
+    }
+    .metric-value {
+      color: var(--mint);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .metric-label {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 32px; }
+    .section-title {
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--mint);
+      padding-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .card {
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .card-title { color: #fff; font-size: 16px; font-weight: 700; }
+    .card-date { color: var(--cyan); font-size: 12px; font-weight: 700; }
+    .card-org {
+      margin-bottom: 10px;
+      color: var(--mint);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .card-org a { text-decoration: underline; }
+    .card p { margin-bottom: 12px; color: #cbd5e1; font-size: 13.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      border: 1px solid rgba(56,232,176,.25);
+      border-radius: 6px;
+      background: rgba(56,232,176,.1);
+      color: var(--mint);
+      padding: 3px 10px;
+      font-size: 11px;
+    }
+    .skill-group-title {
+      margin: 14px 0 8px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .skill-group-title:first-child { margin-top: 0; }
+    .skill { margin-bottom: 10px; }
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+      font-size: 12.5px;
+    }
+    .skill-meta span:last-child { color: var(--mint); font-weight: 700; }
+    .skill-bar {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg,var(--mint),var(--cyan));
+    }
+    .edu {
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .edu:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+    .edu-title { color: #fff; font-size: 13.5px; font-weight: 700; }
+    .edu-sub { margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+    footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+    footer a { color: var(--mint); text-decoration: none; }
+    @media (max-width:768px) {
+      .container { padding: 28px 20px 80px; }
+      .hero { flex-direction: column; text-align: center; }
+      .links { justify-content: center; }
+      .metrics { grid-template-columns: repeat(2,1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { max-width: none; padding: 0; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <a class="action" href="Pablo-Amodio-CV.pdf" download>Descargar PDF</a>
+    <button class="action secondary" type="button" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="avatar">
+        <div class="avatar-inner">
+          <img src="foto-pablo.jpg" alt="Pablo Amodio">
+        </div>
+        <span class="badge">WEB3 &amp; UX</span>
+      </div>
+      <div class="hero-info">
+        <h1>Pablo Amodio</h1>
+        <div class="subtitle">Desarrollador Blockchain · Smart Contracts · UX Web3 y RWA</div>
+        <p class="hero-bio">
+          Desarrollador Blockchain full-stack, arquitecto de smart contracts y
+          <strong>asesor financiero certificado (IOL)</strong>, con <strong>más de 19 años</strong>
+          liderando negocios basados en activos reales. Creador de plataformas Web3 como
+          <strong>Tokvant</strong> y <strong>VLEX Pro Investment</strong>, orientado a conectar
+          las finanzas institucionales con experiencias digitales simples y accesibles.
+        </p>
+        <div class="links">
+          <a class="pill" href="https://linkedin.com/in/wikerportal" target="_blank">LinkedIn</a>
+          <a class="pill" href="https://github.com/polwiker1" target="_blank">GitHub</a>
+          <a class="pill" href="https://tokvant.tech" target="_blank">tokvant.tech</a>
+          <a class="pill" href="https://www.vlexproinvestment.com/" target="_blank">vlexproinvestment.com</a>
+          <span class="pill">Córdoba, Argentina · Remoto</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Datos profesionales destacados">
+      <div><div class="metric-value">19+</div><div class="metric-label">Años de liderazgo</div></div>
+      <div><div class="metric-value">15+</div><div class="metric-label">Proyectos Blockchain</div></div>
+      <div><div class="metric-value">E2E</div><div class="metric-label">Contratos y dApps</div></div>
+      <div><div class="metric-value">UX+Fin</div><div class="metric-label">Web3 y finanzas</div></div>
+    </section>
+
+    <div class="grid">
+      <main>
+        <h2 class="section-title">Perfil Profesional</h2>
+        <div class="card">
+          <p>
+            Profesional que combina ingeniería práctica de <strong>smart contracts con Solidity</strong>,
+            desarrollo full-stack de dApps y formación formal como
+            <strong>asesor financiero (IOL)</strong>. A partir de negocios de activos reales y
+            productos Web3 de punta a punta, me especializo en convertir mecanismos complejos
+            en interfaces claras, seguras e intuitivas.
+          </p>
+          <p style="margin-bottom:0">
+            Orientado a la <strong>experiencia de usuario Web3</strong>: reducir la fricción técnica,
+            simplificar la incorporación de wallets y ayudar a inversores tradicionales a
+            interactuar de forma segura con protocolos descentralizados.
+          </p>
+        </div>
+
+        <h2 class="section-title">Experiencia en Blockchain y Liderazgo</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Desarrollador Blockchain y Arquitecto de Smart Contracts</span>
+            <span class="card-date">2025 – Actualidad</span>
+          </div>
+          <div class="card-org">Tokvant · SaaS de tokenización Web3</div>
+          <p>
+            Arquitectura y desarrollo de una aplicación full-stack y una infraestructura de
+            smart contracts para emisión automatizada de tokens compatibles con múltiples
+            estándares y tokenización RWA. Diseño de flujos guiados que simplifican la
+            complejidad blockchain para emisores e inversores.
+          </p>
+          <div class="tags">
+            <span class="tag">Solidity</span><span class="tag">Foundry</span>
+            <span class="tag">ERC-20 / 721 / 1155 / 3643</span>
+            <span class="tag">Web3 UX</span><span class="tag">Full-Stack dApp</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Desarrollador Principal Web3 y Smart Contracts</span>
+            <span class="card-date">2025 – 2026</span>
+          </div>
+          <div class="card-org">VLEX Pro Investment · Punta Cana, República Dominicana · Remoto</div>
+          <p>
+            Liderazgo del desarrollo integral de una aplicación web y smart contracts para una
+            plataforma de tokenización inmobiliaria. Implementación de conexión de wallets,
+            lógica de compra de tokens e interfaces orientadas a compradores tradicionales.
+          </p>
+          <div class="tags">
+            <span class="tag">Real Estate RWA</span><span class="tag">Smart Contracts</span>
+            <span class="tag">Investor UX</span><span class="tag">EVM Integration</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Fundador y Arquitecto de Protocolos</span>
+            <span class="card-date">Oct. 2024 – Actualidad</span>
+          </div>
+          <div class="card-org">Wiker Blockchain y ZumPay · Córdoba, Argentina</div>
+          <p>
+            Diseño de smart contracts de escrow, marketplaces agrícolas RWA e interfaces DeFi
+            no custodiales con gestión guiada de liquidez y experiencias simplificadas para
+            usuarios cotidianos.
+          </p>
+          <div class="tags">
+            <span class="tag">DeFi UX</span><span class="tag">Escrow Protocols</span>
+            <span class="tag">Self-Custody</span><span class="tag">TypeScript / React</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Fundador y Director General</span>
+            <span class="card-date">Oct. 2006 – Nov. 2025</span>
+          </div>
+          <div class="card-org">Arca Fábrica de Joyas · Argentina</div>
+          <p>
+            Liderazgo durante 19 años de operaciones integrales en fabricación y comercialización
+            de metales preciosos, construyendo relaciones financieras de alta confianza,
+            trazabilidad de suministro y operaciones comerciales sostenibles.
+          </p>
+          <div class="tags">
+            <span class="tag">Real-World Assets</span><span class="tag">Operations</span>
+            <span class="tag">High-Trust Markets</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Proyectos Web3 Destacados</h2>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Tokvant — Plataforma de Tokenización Multiestándar</span><span class="card-date">Producción</span></div>
+          <p style="margin-bottom:0">dApp para emisión y gestión de tokens RWA, con patrones EVM, generación de metadatos y orientación educativa dentro de la experiencia de usuario.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">VLEX Pro Investment — Aplicación Inmobiliaria Tokenizada</span><span class="card-date">Producción</span></div>
+          <p style="margin-bottom:0">Plataforma Web3 full-stack que conecta desarrollos inmobiliarios de Punta Cana con inversores digitales mediante una incorporación simplificada.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">ZumPay — Experiencia Guiada de DeFi y Wallet</span><span class="card-date">TypeScript / Solidity</span></div>
+          <p style="margin-bottom:0">Interfaz DeFi no custodial diseñada para simplificar swaps, provisión de liquidez y comprensión de riesgos para usuarios sin experiencia técnica.</p>
+        </div>
+      </main>
+
+      <aside>
+        <h2 class="section-title">Stack Técnico y de Producto</h2>
+        <div class="card">
+          <div class="skill-group-title">Blockchain y Smart Contracts</div>
+          <div class="skill"><div class="skill-meta"><span>Solidity / Smart Contracts</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill"><div class="skill-meta"><span>RWA y estándares de tokens</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+          <div class="skill"><div class="skill-meta"><span>DeFi e integración de wallets</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+          <div class="skill"><div class="skill-meta"><span>Foundry / Testing y seguridad</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+          <div class="skill-group-title">Frontend y experiencia de usuario</div>
+          <div class="skill"><div class="skill-meta"><span>UX Web3 y onboarding</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+          <div class="skill"><div class="skill-meta"><span>TypeScript / React / Next.js</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+          <div class="skill-group-title">Finanzas y estrategia</div>
+          <div class="skill"><div class="skill-meta"><span>Asesoría financiera y estructuración</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+          <div class="skill" style="margin-bottom:0"><div class="skill-meta"><span>Visión de producto y liderazgo</span><span>96%</span></div><div class="skill-bar"><div class="skill-fill" style="width:96%"></div></div></div>
+        </div>
+
+        <h2 class="section-title">Formación</h2>
+        <div class="card">
+          <div class="edu">
+            <div class="edu-title">Diplomatura en Asesoría Financiera</div>
+            <div class="edu-sub">IOL · Perfilamiento de inversores, mercados de capitales y estructuración de carteras · 2023</div>
+          </div>
+          <div class="edu">
+            <div class="edu-title">Máster en Desarrollo Blockchain</div>
+            <div class="edu-sub">Blockchain Accelerator · Más de 15 proyectos prácticos · 2026</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Certificaciones</h2>
+        <div class="card">
+          <div class="edu"><div class="edu-title">Blockchain Acceleration Foundation</div><div class="edu-sub">BAF · Enero de 2026</div></div>
+          <div class="edu"><div class="edu-title">Injective Ecosystem</div><div class="edu-sub">Injective · 2025</div></div>
+          <div class="edu"><div class="edu-title">Binance Academy</div><div class="edu-sub">Binance · 2025</div></div>
+        </div>
+
+        <h2 class="section-title">Idiomas</h2>
+        <div class="card"><div class="tags"><span class="tag">Español — Nativo</span><span class="tag">Inglés — Técnico y profesional</span></div></div>
+
+        <h2 class="section-title">Propuesta de Valor</h2>
+        <div class="card">
+          <p style="margin-bottom:0">
+            <strong>Puente de integración:</strong> conecto ingeniería en Solidity, estrategia financiera y necesidades de usuarios cotidianos para transformar dApps complejas en productos intuitivos.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Pablo Amodio · Desarrollador Blockchain y Asesor Financiero ·
+      <a href="https://linkedin.com/in/wikerportal" target="_blank">LinkedIn</a> ·
+      <a href="https://github.com/polwiker1" target="_blank">GitHub</a> ·
+      <a href="https://tokvant.tech" target="_blank">Tokvant</a> ·
+      <a href="https://www.vlexproinvestment.com/" target="_blank">VLEX</a>
+    </footer>
+  </div>
+</body>
+</html>
